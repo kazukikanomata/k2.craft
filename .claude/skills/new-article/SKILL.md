@@ -1,6 +1,6 @@
 ---
 name: new-article
-description: k2-craftのブログに新しい記事のひな形(app/src/content/blog/<slug>.md)を作るときに使う。「記事を書きたい」「新しい記事を作って」「ブログのひな形」といった依頼のときに使う。slugを決めて下書きのひな形を作り、title・category・iconを埋める。
+description: k2-craftのブログに新しい記事のひな形(app/src/content/blog/<yyyy>/<slug>.md)を作るときに使う。「記事を書きたい」「新しい記事を作って」「ブログのひな形」といった依頼のときに使う。slugを決めて下書きのひな形を作り、title・category・iconを埋める。
 ---
 
 # 新しい記事のひな形を作る
@@ -17,7 +17,7 @@ description: k2-craftのブログに新しい記事のひな形(app/src/content/
    cd app && pnpm new:article <slug>
    ```
 
-3. **frontmatterを埋める**: 作られた`app/src/content/blog/<slug>.md`のうち、次の3つを書き換える。
+3. **frontmatterを埋める**: 作られた`app/src/content/blog/<yyyy>/<slug>.md`のうち、次の3つを書き換える。
 
    - `title`: 依頼者から聞いた題材に沿ったタイトル。決まっていなければ`TODO`のまま残して確認する
    - `category`: `app/src/constants/index.ts`の`CATEGORIES`にある名前だけを使う(それ以外はビルドエラー)。当てはまるものがなければ空配列のままにする

@@ -1,6 +1,6 @@
 # 記事の書き方
 
-記事は `app/src/content/blog/<slug>.md` のMarkdownファイルで管理する。`<slug>`がそのまま記事のURL(`/blog/<slug>`)になる。
+記事は `app/src/content/blog/<yyyy>/<slug>.md` のMarkdownファイルで管理する。`<slug>`がそのまま記事のURL(`/blog/<slug>`)になる。`<yyyy>`は公開年(`publishedAt`の年)で、URLには含まれない。そのため、年が違っても同じ`<slug>`は使えない。
 
 ## 新しい記事を作る
 
@@ -9,7 +9,7 @@ cd app
 pnpm new:article <slug>   # 例: pnpm new:article aws-vpc-basics
 ```
 
-`src/content/blog/<slug>.md` にひな形が作られる。slugに使えるのは英小文字・数字・ハイフン・アンダースコアのみ。ひな形は**下書き**(`published: false`)で作られる。
+`src/content/blog/<yyyy>/<slug>.md` にひな形が作られる。slugに使えるのは英小文字・数字・ハイフン・アンダースコアのみ。ひな形は**下書き**(`published: false`)で作られる。
 
 ```bash
 pnpm dev   # http://localhost:4321 で確認する。下書きも表示される(「Draft」バッジ付き)
@@ -53,11 +53,11 @@ pnpm dev   # http://localhost:4321 で確認する。下書きも表示される
 - **画像**: `app/src/assets/blog/<slug>/`に置き、Markdownからの相対パスで参照する
 
   ```markdown
-  ![代替テキスト](../../assets/blog/<slug>/1.png)
+  ![代替テキスト](../../../assets/blog/<slug>/1.png)
   ```
 
 ## 公開する
 
-1. `published: false`を削除する(または`true`にする)。`publishedAt`を公開日に合わせる
+1. `published: false`を削除する(または`true`にする)。`publishedAt`を公開日に合わせる(年が変わったら、ファイルもその年のフォルダに移す)
 2. `pnpm lint && pnpm typecheck && pnpm build`が通ることを確認する
 3. PRを作ってmainにマージし、[README.md](../../README.md)の手順でデプロイする

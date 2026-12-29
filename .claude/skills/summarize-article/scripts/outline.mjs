@@ -16,9 +16,19 @@ if (ids.length === 0) {
   process.exit(1);
 }
 
-const targets = ids.includes("--all")
-  ? (await readdir(BLOG_DIR)).filter((f) => f.endsWith(".md")).map((f) => f.slice(0, -3)).sort()
-  : ids;
+// 記事は公開年のフォルダ(<yyyy>/<id>.md)にあるので、id → ファイルパスの対応表を作る
+const files = new Map(
+  (await readdir(BLOG_DIR, { recursive: true }))
+    .filter((f) => f.endsWith(".md"))
+    .map((f) => [path.basename(f, ".md"), path.join(BLOG_DIR, f)]),
+);
+
+const targets = ids.includes("--all") ? [...files.keys()].sort() : ids;
+const missing = targets.filter((id) => !files.has(id));
+if (missing.length > 0) {
+  console.error(`記事が見つかりません: ${missing.join(", ")}`);
+  process.exit(1);
+}
 
 // リンク・画像・コード・URLを落として、本文の文章だけにする(アフィリエイトのリンク文言が邪魔になるため)
 const toPlainText = (body) =>
@@ -32,7 +42,7 @@ const toPlainText = (body) =>
     .trim();
 
 for (const id of targets) {
-  const source = await readFile(path.join(BLOG_DIR, `${id}.md`), "utf-8");
+  const source = await readFile(files.get(id), "utf-8");
   const [, frontmatter, body] = source.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
   const title = frontmatter.match(/^title: (.*)$/m)?.[1] ?? "";
   const description = frontmatter.match(/^description: (.*)$/m)?.[1] ?? "";
