@@ -6,6 +6,7 @@ import rehypePrettyCode from "rehype-pretty-code";
 import rehypeSlug from "rehype-slug";
 import { remarkAlert } from "remark-github-blockquote-alert";
 import { rehypeHeadingSpan } from "./src/libs/rehypeHeadingSpan.ts";
+import { rehypeTableScroll } from "./src/libs/rehypeTableScroll.ts";
 import { remarkAlertTitle } from "./src/libs/remarkAlertTitle.ts";
 import { remarkLinkCard } from "./src/libs/remarkLinkCard.ts";
 
@@ -22,6 +23,7 @@ export default defineConfig({
     rehypePlugins: [
       rehypeSlug,
       rehypeHeadingSpan,
+      rehypeTableScroll,
       [
         rehypeAutolinkHeadings,
         {
