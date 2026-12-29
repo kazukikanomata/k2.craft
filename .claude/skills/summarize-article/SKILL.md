@@ -1,6 +1,6 @@
 ---
 name: summarize-article
-description: k2-craftのブログ記事(app/src/content/blog/*.md)の概要(frontmatterのdescription)を書く・書き直すときに使う。記事の内容を読み取って120文字以内の要約を作り、反映する。「記事の要約」「概要を書いて」「descriptionを直して」といった依頼や、新しい記事の概要が未記入(TODO)のときに使う。
+description: k2-craftのブログ記事(app/src/content/blog/<yyyy>/*.md)の概要(frontmatterのdescription)を書く・書き直すときに使う。記事の内容を読み取って120文字以内の要約を作り、反映する。「記事の要約」「概要を書いて」「descriptionを直して」といった依頼や、新しい記事の概要が未記入(TODO)のときに使う。
 ---
 
 # 記事の概要(description)を書く
@@ -21,7 +21,7 @@ description: k2-craftのブログ記事(app/src/content/blog/*.md)の概要(fron
 
 ## 手順
 
-1. **材料を集める**: リポジトリのルートで、対象記事のidを指定して実行する(idは`app/src/content/blog/<id>.md`のファイル名)。
+1. **材料を集める**: リポジトリのルートで、対象記事のidを指定して実行する(idは`app/src/content/blog/<yyyy>/<id>.md`のファイル名)。
 
    ```bash
    node .claude/skills/summarize-article/scripts/outline.mjs <id> [<id>...]
