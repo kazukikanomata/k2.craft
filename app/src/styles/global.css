@@ -288,10 +288,14 @@ body {
   @apply border-l-4 border-gray-400 dark:border-gray-600 pl-4 italic text-gray-600 dark:text-gray-400 my-4;
 }
 
-/* テーブル */
+/* テーブル。収まらないときは外側の.table-scroll(rehypeTableScrollで付与)の中で横スクロールする */
+.entry-content .table-scroll {
+  @apply my-6 overflow-x-auto;
+}
+
 .entry-content table {
   font-size: 0.8889em;
-  @apply w-full border-collapse border border-gray-300 dark:border-gray-700 my-6;
+  @apply w-full border-collapse border border-gray-300 dark:border-gray-700 my-0;
 }
 
 .entry-content table p {
@@ -301,6 +305,9 @@ body {
 .entry-content th,
 .entry-content td {
   @apply border border-gray-300 dark:border-gray-700 px-4 py-2;
+  /* :rootのoverflow-wrap: anywhereのままだと、列が縮みきって単語の途中で改行される */
+  overflow-wrap: normal;
+  min-width: 10em;
 }
 
 .entry-content th {
