@@ -161,13 +161,24 @@ body {
   }
 }
 
-/* 本文の基準サイズ。見出し・コード・表・キャプションはこれに対するem指定で追従する */
+/*
+ * 本文の文字サイズ(DESIGN.md「タイポグラフィ」参照)。見出しは本文に対する倍率(em)で指定する。
+ * 画面の狭いスマホでは本文を小さめにし、見出しの倍率とコードのサイズも抑える。
+ */
 .entry-content {
-  font-size: 1rem;
+  --entry-h1: 1.6em;
+  --entry-h2: 1.3333em;
+  --entry-h3: 1.2em;
+  --entry-code-block: 0.8125rem;
+  font-size: 0.9375rem;
 }
 
 @media (min-width: 48rem) {
   .entry-content {
+    --entry-h1: 2.6667em;
+    --entry-h2: 1.6667em;
+    --entry-h3: 1.3333em;
+    --entry-code-block: 17px; /* sapper-blogに合わせる */
     font-size: 1.0625rem;
   }
 }
@@ -233,18 +244,18 @@ body {
 
 /* 見出し（h1〜h5） */
 .entry-content h1 {
-  font-size: 2.6667em;
+  font-size: var(--entry-h1);
   @apply font-bold mt-8 mb-4 pt-2 text-gray-900 dark:text-gray-100;
 }
 
 .entry-content h2 {
-  font-size: 1.6667em;
+  font-size: var(--entry-h2);
   @apply font-semibold mt-8 mb-4 py-1 pl-4 text-ink border-l-4 border-accent;
 }
 
 /* h3: 全幅の薄いボーダー+文字幅だけのアクセント下線。<span>はrehypeHeadingSpanで付与する */
 .entry-content h3 {
-  font-size: 1.3333em;
+  font-size: var(--entry-h3);
   @apply font-medium mt-6 mb-3 pt-2 text-ink border-b-[3px] border-line;
 }
 
@@ -315,9 +326,8 @@ body {
 }
 
 /* コードブロック（pre, code） */
-/* コードブロックは画面幅によらず17px固定(sapper-blogに合わせる) */
 .entry-content pre {
-  font-size: 17px;
+  font-size: var(--entry-code-block);
   @apply relative p-4 overflow-x-auto m-0;
 }
 
