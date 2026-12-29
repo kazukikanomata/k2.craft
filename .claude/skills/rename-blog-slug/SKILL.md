@@ -1,6 +1,6 @@
 ---
 name: rename-blog-slug
-description: k2-craftのブログ記事(app/src/content/blog/<slug>.md)のファイル名(=URLスラッグ)が、WordPress由来のランダムな文字列(例: 0itt68x6jc8)になっているものを、内容が分かるSEOフレンドリーな英語スラッグに直すときに使う。「スラッグを直して」「URLをSEO向けにして」「ハッシュ化されたファイル名を修正して」といった依頼のときに使う。
+description: k2-craftのブログ記事(app/src/content/blog/<yyyy>/<slug>.md)のファイル名(=URLスラッグ)が、WordPress由来のランダムな文字列(例: 0itt68x6jc8)になっているものを、内容が分かるSEOフレンドリーな英語スラッグに直すときに使う。「スラッグを直して」「URLをSEO向けにして」「ハッシュ化されたファイル名を修正して」といった依頼のときに使う。
 ---
 
 # ブログ記事のスラッグ(URL)をSEOフレンドリーに直す
@@ -12,7 +12,7 @@ description: k2-craftのブログ記事(app/src/content/blog/<slug>.md)のファ
 `app/src/content/blog/`配下で、意味の読み取れないファイル名(英数字の羅列。例: `0itt68x6jc8`, `fkdv45ari`)が対象。`title`から内容を判断してスラッグを決める。
 
 ```bash
-cd app/src/content/blog && for f in *.md; do echo "${f%.md} | $(grep -m1 '^title:' "$f")"; done
+cd app/src/content/blog && for f in */*.md; do echo "${f%.md} | $(grep -m1 '^title:' "$f")"; done
 ```
 
 ## 手順(1記事あたり)
@@ -22,14 +22,14 @@ cd app/src/content/blog && for f in *.md; do echo "${f%.md} | $(grep -m1 '^title
 2. **ファイルと画像フォルダをリネームする**(履歴を残すため`git mv`を使う。画像フォルダが無い記事は2番目のコマンドを省略):
 
    ```bash
-   git mv app/src/content/blog/<old>.md app/src/content/blog/<new>.md
+   git mv app/src/content/blog/<yyyy>/<old>.md app/src/content/blog/<yyyy>/<new>.md
    git mv app/src/assets/blog/<old> app/src/assets/blog/<new>
    ```
 
-3. **本文中の画像参照パスを直す**: `<new>.md`内の`../../assets/blog/<old>/`を`../../assets/blog/<new>/`に置換する(記事は自分のフォルダしか参照しないので、その記事のファイル内だけを対象にすれば安全)。
+3. **本文中の画像参照パスを直す**: `<new>.md`内の`../../../assets/blog/<old>/`を`../../../assets/blog/<new>/`に置換する(記事は自分のフォルダしか参照しないので、その記事のファイル内だけを対象にすれば安全)。
 
    ```bash
-   sed -i '' "s#assets/blog/<old>/#assets/blog/<new>/#g" app/src/content/blog/<new>.md
+   sed -i '' "s#assets/blog/<old>/#assets/blog/<new>/#g" app/src/content/blog/<yyyy>/<new>.md
    ```
 
 4. **旧URLのリダイレクトを追加する**: このプロジェクトにはサイトマップ・RSSは無いが、リダイレクトの仕組みも無いため`app/public/_redirects`(Cloudflare Pages形式)に1行足す。既存の被リンクや検索インデックスを引き継ぐため。ファイルが無ければ新規作成する。

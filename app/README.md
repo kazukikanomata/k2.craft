@@ -27,4 +27,4 @@ pnpm dev
 
 ## 記事の書き方
 
-記事は `app/src/content/blog/<slug>.md` のMarkdownファイルで管理します(ファイル名がそのまま `/blog/<slug>` のURLになります)。`pnpm new:article <slug>` でひな形(下書き)を作れます。書き方の詳細は [docs/WRITING_GUIDE.md](docs/WRITING_GUIDE.md) を参照してください。
+記事は `app/src/content/blog/<yyyy>/<slug>.md` のMarkdownファイルで管理します(`<yyyy>`は公開年。ファイル名がそのまま `/blog/<slug>` のURLになります)。`pnpm new:article <slug>` でひな形(下書き)を作れます。書き方の詳細は [docs/WRITING_GUIDE.md](docs/WRITING_GUIDE.md) を参照してください。

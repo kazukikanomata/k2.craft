@@ -1,6 +1,6 @@
 # ブログ記事の書き方
 
-記事は `app/src/content/blog/<slug>.md` のMarkdownファイル1本が1記事。`<slug>` がそのままURL(`/blog/<slug>`)になる。
+記事は `app/src/content/blog/<yyyy>/<slug>.md` のMarkdownファイル1本が1記事。`<slug>` がそのままURL(`/blog/<slug>`)になる。`<yyyy>`は公開年(`publishedAt`の年)で、URLには含まれない。そのため、年が違っても同じ`<slug>`は使えない。
 
 ## 手順
 
@@ -32,7 +32,7 @@ pnpm new:article <slug>   # 例: pnpm new:article aws-vpc-basics
 - 見出しは `##` から始める(`#` はタイトルに使われる)
 - コードブロックは言語を指定する(例: ` ```ts `)
 - URLだけを1行に書くと、リンクカードになる
-- 画像は `app/src/assets/blog/<slug>/` に置き、`![説明](../../assets/blog/<slug>/1.png)` で参照する
+- 画像は `app/src/assets/blog/<slug>/` に置き、`![説明](../../../assets/blog/<slug>/1.png)` で参照する
 
 ### 4. ローカルで確認する
 
@@ -42,7 +42,7 @@ pnpm dev   # http://localhost:4321(下書きも「Draft」バッジ付きで表�
 
 ### 5. 公開する
 
-1. `published: false` の行を削除する(または `true` にする)
+1. `published: false` の行を削除する(または `true` にする)。公開日の年が変わったら、ファイルもその年のフォルダに移す
 2. `pnpm lint && pnpm typecheck && pnpm build` が通ることを確認する
 3. PRを作ってmainにマージする(マージするとデプロイのworkflowが動く)
 
