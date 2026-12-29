@@ -353,7 +353,7 @@ body {
   counter-reset: line;
 }
 
-.entry-content [data-rehype-pretty-code-figure] code > [data-line]::before {
+.entry-content [data-rehype-pretty-code-figure] pre code > [data-line]::before {
   content: counter(line);
   counter-increment: line;
   display: inline-block;
