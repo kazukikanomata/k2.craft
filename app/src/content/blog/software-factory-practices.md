@@ -3,7 +3,7 @@ title: "ソフトウェアファクトリーとは？エージェントの役割
 description: "ソフトウェアファクトリーの誕生背景とAI-DLCとの違いを整理し、エージェントの役割分担や、Claude Codeのrules・skills・agentsの使い分け、人とAIの境界の引き方をまとめた。"
 category: ["生成AI", "IT tech"]
 icon: "🏭"
-publishedAt: 2026-12-28
+publishedAt: 2026-12-29
 published: true
 ---
 
